@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the game works · Survival RPG Type Shit</title>
+<meta name="description" content="Everything you need to know to play Survival RPG Type Shit: leveling through five zones, crafting your gear, your crib, hired crew, bosses, dungeons, arenas, Dead Creek, gangs, playing with friends, controls and the launcher.">
+<meta property="og:title" content="How the game works · Survival RPG Type Shit">
+<meta property="og:description" content="Leveling, crafting, your crib, bosses, dungeons, PvP, gangs, co-op and controls, all in one place.">
+<meta property="og:image" content="https://rpg-survival-type-shit.github.io/builds/logo.png">
+<meta name="theme-color" content="#e8b24a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#161210;--bg2:#201a15;--ink:#eeeae1;--dim:#b6ada0;--line:#3a322a;--c:#e8b24a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,76px)}h2{font-size:clamp(38px,5.5vw,60px);color:var(--c)}
+h3{font-size:18px;margin:0 0 6px;color:var(--ink)}
+a{color:var(--c)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.hero{background:radial-gradient(120% 80% at 50% 0%,#33291f,var(--bg));text-align:center;padding-bottom:28px}
+.hero img{width:min(420px,80vw);height:auto;display:block;margin:0 auto 6px}
+.hero p{max-width:760px;margin:14px auto 0;color:var(--dim);font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--c);color:var(--ink)}
+.btn.main{background:var(--c);color:#161210}
+.btn:hover,.btn:focus-visible{background:var(--c);color:#161210}
+nav{position:sticky;top:0;z-index:5;background:#161210ee;backdrop-filter:blur(6px);display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;border:2px solid var(--c);font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--c);color:#161210}
+section{border-top:1px solid var(--line)}
+.head{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,var(--bg)),var(--bg) 80%);padding-bottom:clamp(18px,2.5vw,28px)}
+.head p{max-width:72ch;margin:12px 0 0;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1240px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--bg2);border-radius:10px;padding:16px 18px;border-top:3px solid var(--c)}
+.card p{margin:0;color:var(--dim)}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--dim);display:grid;gap:4px}
+.zones{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:1240px}
+.zones li{background:var(--bg2);border-radius:10px;padding:14px;border-top:4px solid var(--z)}
+.zones b{display:block;font:800 26px/1.05 "Grenze Gotisch",serif;color:var(--z)}
+.zones span{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.zones i{display:block;font-size:14px;margin-top:8px;color:var(--ink)}
+.steps{padding:0;margin:0;list-style:none;display:grid;gap:12px;counter-reset:n;max-width:900px}
+.steps li{counter-increment:n;position:relative;padding-left:46px}
+.steps li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--c);color:#161210;font-weight:700;display:grid;place-items:center}
+.steps b{display:block}
+.steps span{color:var(--dim)}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;max-width:1240px}
+.key{display:flex;gap:12px;align-items:center;background:var(--bg2);border-radius:8px;padding:10px 12px}
+kbd{flex:none;min-width:44px;height:40px;padding:0 10px;display:grid;place-items:center;border-radius:7px;background:#2b241d;border:1px solid #50463a;border-bottom-width:3px;font:700 15px Barlow,sans-serif;color:var(--ink)}
+.key span{color:var(--dim);font-size:15px}
+.tip{max-width:1240px;margin-top:16px;background:var(--bg2);border-left:3px solid var(--c);border-radius:8px;padding:12px 16px;color:var(--dim)}
+.tip b{color:var(--ink)}
+.team{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.team span{padding:4px 12px;border-radius:99px;background:#2b241d;font-weight:600;font-size:14px}
+footer{color:var(--dim);font-size:14px;text-align:center;padding:40px 16px}
+@media(max-width:1000px){.zones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid,.grid.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.zones{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="band hero">
+ <img src="logo.png" alt="Survival RPG Type Shit" width="432" height="480">
+ <h1>How the game works</h1>
+ <p>You start with nothing. Level up across five zones, craft every piece of gear you wear, build a crib, and run it back with your people. Here's everything, start to finish.</p>
+ <div class="cta"><a class="btn main" href="https://github.com/RPG-Survival-Type-Shit/builds/releases/latest/download/launcher.exe">Download for Windows</a><a class="btn" href="classes.html">Class guide</a></div>
+</header>
+<nav><a href="#run">The run</a><a href="#gear">Gear</a><a href="#crib">Your crib</a><a href="#crew">Hired crew</a><a href="#bosses">Bosses</a><a href="#dungeons">Dungeons</a><a href="#pvp">PvP</a><a href="#gangs">Gangs</a><a href="#coop">Playing together</a><a href="#controls">Controls</a><a href="#launcher">Launcher</a></nav>
+
+<section id="run">
+ <div class="band head"><h2>The run</h2><p>Level 1 to 30 by following the main questline. The quests are the tour: they walk you across the whole map and hand you your class's moves as you go. Your trainer has the next one.</p></div>
+ <div class="band"><ul class="zones">
+  <li style="--z:#e8b85a"><b>Goldenvale Forest</b><span>Leaves stay crispy all year</span><i>Where it starts. Boars, the Cul-de-Sac and your first crib.</i></li>
+  <li style="--z:#a866ff"><b>Shadowmire Swamp</b><span>Don't go in there by yourself, deadass</span><i>Dark, wet and full of things that bite back.</i></li>
+  <li style="--z:#ff6a3a"><b>Emberpeak Wastes</b><span>It's hot as hell out here</span><i>Ash, lava and the tougher stuff.</i></li>
+  <li style="--z:#ff9ac8"><b>Sunscar Desert</b><span>Sand. In places sand should not be.</span><i>Wide open, nowhere to hide.</i></li>
+  <li style="--z:#8ab8ff"><b>Frostfang Peaks</b><span>It is BRICK out here</span><i>The end of the line. Bring your best gear.</i></li>
+ </ul>
+ <div class="tip"><b>Leave and come back right where you were.</b> Log off anywhere and you load back in on the same spot, not at the beach.</div></div>
+</section>
+
+<section id="gear">
+ <div class="band head"><h2>Gear is crafted</h2><p>Nobody hands you gear. You gather, you build workbenches, and you craft every piece you wear. The only freebie is your gang bandana.</p></div>
+ <div class="band"><div class="grid">
+  <div class="card"><h3>Gather</h3><p>Chop, mine, pick and hunt your way across the map. Better gear takes better mats from further out.</p></div>
+  <div class="card"><h3>Build</h3><p>Put down workbenches at your crib. Crafting pulls straight from any trunk nearby, so keep your mats close and you never have to shuffle bags.</p></div>
+  <div class="card"><h3>Wear it</h3><p>Each class has its own sets, from your first scraps to full tier gear. Helm up or helm down, everybody sees what you've got on.</p></div>
+ </div>
+ <div class="tip"><b>Building:</b> pull out your hammer and the mouse looks around by itself. The piece goes where the middle of the screen points. Hold <b>Alt</b> if you need your cursor.</div></div>
+</section>
+
+<section id="crib">
+ <div class="band head"><h2>Your crib</h2><p>Early on, a quest has you put down a <b>Crib Stone</b>. That's home.</p></div>
+ <div class="band"><div class="grid">
+  <div class="card"><h3>Build on it</h3><p>Walls, floors, workbenches, trunks. Make it yours.</p></div>
+  <div class="card"><h3>Stash your stuff</h3><p>Trunks hold what your bags can't. Your stash is on <b>R</b>.</p></div>
+  <div class="card"><h3>Find it again</h3><p>Your crib is a big marker on your map, and your workbenches are marked too.</p></div>
+ </div></div>
+</section>
+
+<section id="crew">
+ <div class="band head"><h2>Hired crew</h2><p>Rolling solo? Hire a tank, a healer and a damage dealer. They fight beside you, call for heals when they're low, and talk the whole time.</p></div>
+</section>
+
+<section id="bosses">
+ <div class="band head"><h2>Bosses</h2><p>World bosses size you up. Bring more people and they bring more problems.</p></div>
+ <div class="band"><div class="grid">
+  <div class="card"><h3>They scale</h3><p>Every extra person hitting a world boss gives it 75% more health and 10% more damage. Hired help doesn't count.</p></div>
+  <div class="card"><h3>They call homies</h3><p>One homie for each of you, up to three.</p></div>
+  <div class="card"><h3>Playing dead won't reset it</h3><p>A boss looks around for five seconds before it sits down and heals up. Dungeon bosses are built for five, no matter what.</p></div>
+ </div></div>
+</section>
+
+<section id="dungeons">
+ <div class="band head"><h2>Dungeons</h2><p>Five dungeons built for five-man parties. The regulars fill whatever slots your group doesn't, and the minimap turns into a map of the caves once you're down there.</p></div>
+</section>
+
+<section id="pvp">
+ <div class="band head"><h2>PvP</h2><p>When you're tired of hitting things that don't hit back right.</p></div>
+ <div class="band"><div class="grid two">
+  <div class="card"><h3>Arenas</h3><p>1v1, 2v2, 3v3 and 5v5. Run It Back once everybody says yes.</p></div>
+  <div class="card"><h3>Dead Creek, 10v10</h3><p>Capture the flag. A ruined chapel at one end, a Chop Shop at the other, and a creek full of people's shoes in between. Sign up with the War Master in town.</p>
+   <div class="team"><span>1 tank</span><span>3 healers</span><span>6 damage</span></div>
+   <ul><li>The tank runs the flag.</li><li>Three ways into each base: front door, side door, back alley.</li><li>Graveyards bring everybody back every 12 seconds.</li><li>Pickups in the valley: Sprint, Patched Up and Big Mad.</li></ul></div>
+ </div></div>
+</section>
+
+<section id="gangs">
+ <div class="band head"><h2>Gangs</h2><p>Get invited, then earn it.</p></div>
+ <div class="band"><ol class="steps">
+  <li><b>Say yes to an invite.</b><span>That gives you a quest, just for you.</span></li>
+  <li><b>Go to the Cul-de-Sac in Goldenvale.</b><span>Follow the purple mark on your map and compass.</span></li>
+  <li><b>Fold five Blips by yourself.</b><span>As tough as your level calls for. Nobody else can hurt them.</span></li>
+  <li><b>You're in.</b><span>Your tag shows under your name, and your bandana goes on your arm or hangs out your back pocket in your gang's color.</span></li>
+ </ol></div>
+</section>
+
+<section id="coop">
+ <div class="band head"><h2>Playing together</h2><p>Host a world and your people join it.</p></div>
+ <div class="band"><div class="grid">
+  <div class="card"><h3>Host</h3><p>Pick a world and flip it public or private. Private worlds need a password. Anybody you invite gets in without it.</p></div>
+  <div class="card"><h3>Join</h3><p>Hit <b>Join a Friend</b>. The server list shows every world you can get into: on your own network and any friend who's hosting, wherever they are. Click one.</p></div>
+  <div class="card"><h3>Party up</h3><p>Invite people with <b>O</b> or <b>/invite name</b> to see their frames, find them on the map and split kill XP. <b>/p</b> talks to your party.</p></div>
+ </div>
+ <div class="tip"><b>Friends in another house?</b> The host's router has to forward <b>UDP port 27455</b> to the host's PC.</div></div>
+</section>
+
+<section id="controls">
+ <div class="band head"><h2>Controls</h2><p>Same as the old-school MMOs. Every key can be changed in Settings.</p></div>
+ <div class="band"><div class="keys">
+  <div class="key"><kbd>W</kbd><span>Run forward</span></div>
+  <div class="key"><kbd>S</kbd><span>Back up (slower)</span></div>
+  <div class="key"><kbd>A</kbd><kbd>D</kbd><span>Strafe</span></div>
+  <div class="key"><kbd>LMB</kbd><span>Hold to look around</span></div>
+  <div class="key"><kbd>RMB</kbd><span>Hold to turn</span></div>
+  <div class="key"><kbd>L+R</kbd><span>Hold both to run</span></div>
+  <div class="key"><kbd>Click</kbd><span>Target somebody</span></div>
+  <div class="key"><kbd>1</kbd><span>to <b>0</b>: your moves</span></div>
+  <div class="key"><kbd>Ctrl</kbd><span>+ 1 to 4: moves 11 to 14</span></div>
+  <div class="key"><kbd>E</kbd><span>Chop and mine</span></div>
+  <div class="key"><kbd>R-Click</kbd><span>Start auto-attacking. Using a move on them does it too</span></div>
+  <div class="key"><kbd>F</kbd><span>Use things</span></div>
+  <div class="key"><kbd>R</kbd><span>Stash</span></div>
+  <div class="key"><kbd>Y</kbd><span>Spellbook</span></div>
+  <div class="key"><kbd>T</kbd><span>Get in your ride</span></div>
+  <div class="key"><kbd>Shift</kbd><span>Hold on a bicycle to pedal harder</span></div>
+  <div class="key"><kbd>/dance</kbd><span>In chat. /emotes lists them all</span></div>
+  <div class="key"><kbd>O</kbd><span>Party</span></div>
+  <div class="key"><kbd>Alt</kbd><span>Cursor while building</span></div>
+ </div></div>
+</section>
+
+<section id="launcher">
+ <div class="band head"><h2>The launcher</h2><p>Install once and forget about it.</p></div>
+ <div class="band"><div class="grid">
+  <div class="card"><h3>Updates itself</h3><p>Every new version downloads on its own. Patch notes show right in the launcher.</p></div>
+  <div class="card"><h3>Crash Reports</h3><p>If the game ever dies, open the launcher, go to Crash Reports, copy the report and post it in #bug-reports on the Discord.</p></div>
+  <div class="card"><h3>Class Guide</h3><p>The full <a href="classes.html">class guide</a> opens from the launcher, the main menu and the Esc menu.</p></div>
+ </div></div>
+</section>
+<footer>Survival RPG Type Shit · Early access, so things change fast. Check #patch-notes on the Discord for every update.</footer>
+</body></html>
